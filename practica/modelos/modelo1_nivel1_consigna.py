@@ -202,7 +202,7 @@ errores = [14, 12, 12, 9, 10, 7, 7, 4]
 #  4. RESOLUCIÓN
 # =====================================================================
 
-'''
+
 # --- 1 a) ---
 nA, xA, sA = resumen_tabla(tablaA, "Marca A")
 nB, xB, sB = resumen_tabla(tablaB, "Marca B")
@@ -219,7 +219,7 @@ intervalo_diferencia(metodo, 0.90, nB, xB, sB, nA, xA, sA, "minimo")
 # --- 1 c) ---
 bondad_ajuste(tablaA, "normal", 0.05)
 
-'''
+
 
 # --- 2 a) ---
 p= 0.04
