@@ -32,7 +32,8 @@
 #        de estimación del promedio calculado antes?
 # =====================================================================
 
-import _ruta
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from formulas import *
 
 conejos = [5.01, 5.11, 5.08, 4.41, 4.37, 4.31, 5.05, 4.35, 4.25, 5.15,
