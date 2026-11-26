@@ -1,6 +1,6 @@
 # Estadística Aplicada — segundo parcial
 
-Funciones en Python para resolver los ejercicios del segundo parcial de Estadística Aplicada (UADE, cátedra Dopazo): comparación de dos poblaciones (Fisher, t de Student, Z), proporciones (Bernoulli/Binomial) y Chi cuadrado.
+Funciones en Python para resolver los ejercicios del segundo parcial de Estadística Aplicada (UADE, cátedra Dopazo): una población (media con Z o t, varianza con χ², β y tamaño de muestra), comparación de dos poblaciones (Fisher, t de Student, Z), proporciones (Bernoulli/Binomial) y Chi cuadrado.
 
 El programa **hace las cuentas e imprime un bloque "Para la hoja"** en el orden de la hoja: hipótesis, justificación, muestra, valor crítico, CR (condición de rechazo), RD (regla de decisión) y decisión, con cada cuenta en tres renglones (fórmula, reemplazo, resultado). Con `nombres=("B", "A")` escribe μB y μA en vez de μ1 y μ2. **El planteo lo hacés vos**: qué herramienta, cuál es la población 1, H0, H1, la cola y la conclusión en palabras del problema.
 
@@ -83,6 +83,14 @@ La cola sale del **signo de H1**, que decidís vos leyendo la consigna. Si le pa
 | dos proporciones ("turno mañana 5 de 109, tarde 7 de 103") | `contingencia([[5, 7], [104, 96]], alfa)` (prueba de consistencia) |
 | valores sueltos ("109 - 108 - 107 ...") | `n, x, s = resumen_lista(lista, "Turno mañana")` |
 | los mismos individuos medidos dos veces ("antes y después") | `ensayo_apareadas(lista1, lista2, delta0, alfa, cola)` y `intervalo_apareadas` |
+| **Una población (primer parcial):** "¿el promedio es mayor a μ0?" | `ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido)` (Z si σ conocido, t si no) |
+| "estimar el promedio", "N.C. del 99%" | `intervalo_media(n, x, s, confianza, tipo, sigma_conocido)` |
+| te dan μ0, μ1, σ y dos probabilidades → "tamaño de la muestra" | `n_ensayo_media(mu0, mu1, sigma, alfa, beta, cola)` |
+| "probabilidad de (no) modificar si en realidad el promedio es..." | `beta_media(mu0, mu1, alfa, n, sigma, cola)` |
+| "¿cuántos datos más para reducir el error un 15%?" | `n_para_error_media(n, s, confianza, reduccion=0.15)` |
+| "desvío menor a 0,55" (una población) | `ensayo_varianza(sigma0, alfa, n, s, cola)` |
+| "estimar el desvío" | `intervalo_varianza(n, s, confianza, tipo)` |
+| "probabilidad de no detectar que el desvío es..." | `beta_varianza(sigma0, sigma1, alfa, n, cola)` |
 | "recta de mínimos cuadrados", "validar el modelo", "% explicado" | `regresion_simple(x, y, alfa)` |
 | "por cada hora más, ¿baja en más de 0,5?" | `ensayo_pendiente(x, y, -0.5, alfa, "izquierda")` |
 | "estimar el promedio de y para x = ..." / "para un empleado con x = ..." | `estimar_media_regresion` / `predecir_regresion` |

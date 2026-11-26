@@ -15,6 +15,7 @@
          5.5 Una proporción
          5.6 Chi cuadrado
          5.7 Regresión
+         5.8 Una población (primer parcial): media y desvío
     6. CÓMO SE ESCRIBE EN PYTHON
 
 
@@ -106,6 +107,17 @@
 
   TIPO (intervalos)
     "estimar entre..." → "bilateral"   "como mínimo" → "minimo"   "como máximo" → "maximo"
+
+  α Y β = ¿EN QUÉ MUNDO ESTOY?  (primer parcial)
+    α habla del mundo H0 (no cambió nada) · β habla del mundo H1 (sí cambió)
+    rechazar en mundo H0 ....... α          no rechazar en mundo H0 .... 1 − α
+    no rechazar en mundo H1 .... β          rechazar en mundo H1 ....... 1 − β
+    ej: "prob. 0,95 de modificar cuando se obtiene 5,8" → mundo H1, rechazar → 1 − β = 0,95
+        "certeza del 99% de no modificar si no hay efecto" → mundo H0, no rechazar → 1 − α = 0,99
+    NO decidir α/β por optimista/pesimista (eso es solo para armar H0 en proporciones).
+
+  DOS CONDICIONES ("pesa más de 4,6 kg Y desvío menor a 0,55")
+    → DOS ensayos (ensayo_media y ensayo_varianza). Se actúa solo si se rechazan los dos.
 
   Confianza = 1 − α        (riesgo 5% → alfa = 0.05, confianza = 0.95)
 
@@ -235,6 +247,41 @@
   "si MAÑANA trabaja a...", "la semana que viene", un día concreto):
      predecir_regresion(x, y, x0, confianza, nombres=("X", "Y"))
         → da más ancho que el del promedio
+
+
+  --- 5.8 UNA POBLACIÓN (primer parcial) -----------------------------
+
+  ¿Z o t?   σ "se mantiene / histórico / se sabe" → σ conocido → sigma_conocido=True (Z)
+            solo tenés la muestra (S) → sigma_conocido=False (t, ν = n − 1)
+
+  "¿el promedio es mayor / menor a μ0?":
+     ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False)
+
+  "estimar el promedio", "N.C. del 99%" (N.C. = nivel de confianza):
+     intervalo_media(n, x, s, confianza, tipo, sigma_conocido=False)
+
+  "indicar el tamaño de la muestra" (te dan μ0, μ1, σ y dos probabilidades):
+     n_ensayo_media(mu0, mu1, sigma, alfa, beta, cola)
+        ⚠ primero traducí las dos frases a α y β (sección 4: ¿en qué mundo estoy?)
+     después, con ese n: ensayo_media(mu0, alfa, n, mu0, sigma, cola, sigma_conocido=True)
+        (si no hay muestra todavía, el x̄ no importa: solo copiás x̄c, CR y RD)
+
+  "probabilidad de (no) modificar si en realidad el promedio es μ1":
+     beta_media(mu0, mu1, alfa, n, sigma, cola)          cola = la MISMA del ensayo
+
+  "¿cuántos datos MÁS para reducir el error un 15%?":
+     n_para_error_media(n, s, confianza, reduccion=0.15)    → te da cuántos MÁS
+
+  "desvío menor a σ0" / "variabilidad mayor a σ0":
+     ensayo_varianza(sigma0, alfa, n, s, cola)
+        σ0 = el DESVÍO de la consigna · "menor a" que se quiere asegurar → "izquierda"
+
+  "estimar el desvío / la varianza":
+     intervalo_varianza(n, s, confianza, tipo)
+
+  "probabilidad de no detectar que el desvío es σ1":
+     beta_varianza(sigma0, sigma1, alfa, n, cola)        cola = la MISMA del ensayo
+        ⚠ antes, compará σ1 con σ0: ¿σ1 es mundo H0 o H1?
 
 
 =====================================================================

@@ -39,6 +39,10 @@ from formulas.regresion import (
     regresion_simple, ensayo_pendiente, intervalo_pendiente, intervalo_correlacion,
     estimar_media_regresion, predecir_regresion,
 )
+from formulas.una_poblacion import (
+    ensayo_media, intervalo_media, beta_media, n_ensayo_media, n_para_error_media,
+    ensayo_varianza, intervalo_varianza, beta_varianza,
+)
 from formulas.chi_cuadrado import bondad_ajuste, bondad_proporciones, bondad_exponencial, contingencia, valor_chi2, estimar_parametros
 
 
