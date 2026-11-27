@@ -1,0 +1,33 @@
+# prática recu
+
+import _ruta
+from formulas import *
+
+# 1
+'''
+mu0= 12
+mu1= 13.5
+sigma= 3
+alfa= 0.05
+beta= 0.10
+cola= "derecha"
+
+n= n_ensayo_media(mu0, mu1, sigma, alfa, beta, cola)
+
+ensayo_media(mu0, alfa, n, mu0, sigma, cola, sigma_conocido=True)
+
+beta_media(mu0, 13, alfa, n, sigma, cola)
+
+intervalo_proporcion(7, 35, 0.95, "maximo")
+'''
+
+# 
+lista= [128, 119, 131, 124, 117, 135, 122, 126, 130, 118, 127, 121, 133, 125, 120]
+n, x, s = resumen_lista(lista, "Limones")
+
+mu0= 120
+sigma0= 10
+alfa= 0.05
+ensayo_media(mu0, alfa, n, x, s, "derecha", sigma_conocido= False)
+ensayo_varianza(sigma0, alfa, n, s, "izquierda")
+
