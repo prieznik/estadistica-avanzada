@@ -179,6 +179,10 @@
   "probabilidad de no detectar que el desvío es σ1":
      beta_varianza(sigma0, sigma1, alfa, n, cola)       cola = la del ensayo
 
+  "¿cuántos datos (más) para que la probabilidad de detectar que el desvío es σ1 valga X?":
+     n_ensayo_varianza(sigma0, sigma1, alfa, beta, cola, n_actual=n)
+        beta = 1 − X · cola = la del ensayo · usa la ecuación de García (cuadernillo cap. 1)
+
   "estimar el desvío":
      intervalo_varianza(n, s, confianza, tipo)          da σ² y σ
 

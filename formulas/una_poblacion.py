@@ -405,3 +405,65 @@ def beta_varianza(sigma0, sigma1, alfa, n, cola):
     flecha(f"1 - β = {_n(1 - beta)}")
     fin()
     return beta
+
+
+# CUÁNDO: "¿cuántos datos (más) para que la probabilidad de detectar que el
+#         desvío es σ1 valga X?" → tamaño de muestra del ensayo del desvío.
+#   Ecuación de García (cuadernillo cap. 1 pág. 14 y cap. 2): da ν sin tanteo.
+#   beta = 1 - (probabilidad de detectar)   ·   cola = la del ensayo
+#   n_actual (opcional) = el n que ya tenías → te dice cuántos MÁS
+def n_ensayo_varianza(sigma0, sigma1, alfa, beta, cola, n_actual=None):
+    _cola_ok(cola, bilateral=False)
+    za, zb = norm.ppf(1 - alfa), norm.ppf(1 - beta)
+    if cola == "izquierda":
+        R = sigma0 ** 2 / sigma1 ** 2
+        c = R ** (1 / 3)
+        a = (zb + c * za) / (2 * (c - 1))
+        rtxt = "R = σ0² / σ1²"
+        atxt = "a = ( Z(1-β) + ∛R · Z(1-α) ) / ( 2·(∛R - 1) )"
+        areem = f"( {_n(zb)} + {_n(c)} · {_n(za)} ) / ( 2·({_n(c)} - 1) )"
+        rtab = "R = χ²(1-β ; ν) / χ²(α ; ν)"
+    else:
+        R = sigma1 ** 2 / sigma0 ** 2
+        c = R ** (1 / 3)
+        a = (za + c * zb) / (2 * (c - 1))
+        rtxt = "R = σ1² / σ0²"
+        atxt = "a = ( Z(1-α) + ∛R · Z(1-β) ) / ( 2·(∛R - 1) )"
+        areem = f"( {_n(za)} + {_n(c)} · {_n(zb)} ) / ( 2·({_n(c)} - 1) )"
+        rtab = "R = χ²(1-α ; ν) / χ²(β ; ν)"
+    nu_g = 2 / 9 * (a + math.sqrt(a * a + 1)) ** 2
+    nu = math.ceil(nu_g - 1e-9)
+
+    def potencia(v):
+        if cola == "izquierda":
+            s2c = chi2.ppf(alfa, v) * sigma0 ** 2 / v
+            return chi2.cdf(v * s2c / sigma1 ** 2, v)
+        s2c = chi2.ppf(1 - alfa, v) * sigma0 ** 2 / v
+        return 1 - chi2.cdf(v * s2c / sigma1 ** 2, v)
+
+    while potencia(nu) < 1 - beta - 1e-9:
+        nu += 1
+    while nu > 2 and potencia(nu - 1) >= 1 - beta - 1e-9:
+        nu -= 1
+    n = nu + 1
+    titulo("Tamaño de muestra del ensayo del desvío (ecuación de García)")
+    seccion("Datos")
+    linea(f"σ0 = {_g(sigma0)} (H0)   ·   σ1 = {_g(sigma1)} (en realidad)   ·   α = {_g(alfa)}   ·   β = {_g(beta)}")
+    linea(f"(probabilidad de detectar = 1 - β = {_g(round(1 - beta, 4))})")
+    seccion("Relación que tiene que cumplir ν")
+    linea(f"{rtab} = {rtxt} = {_n(R)}")
+    seccion("Ecuación de García")
+    linea(atxt)
+    linea(f"  = {areem} = {_n(a)}")
+    linea("ν = (2/9) · ( a + √(a² + 1) )²")
+    linea(f"  = (2/9) · ( {_n(a)} + √({_n(a)}² + 1) )² = {_n(nu_g, 2)}  →  {nu}")
+    seccion("Verificación")
+    if nu > 2:
+        linea(f"ν = {nu - 1}: 1 - β = {_n(potencia(nu - 1))} < {_g(round(1 - beta, 4))}  (no alcanza)")
+    linea(f"ν = {nu}: 1 - β = {_n(potencia(nu))} ≥ {_g(round(1 - beta, 4))}  ✓")
+    if n_actual is None:
+        flecha(f"n = ν + 1 = {n}")
+    else:
+        flecha(f"n = ν + 1 = {n}   →   datos MÁS = {n} - {n_actual} = {n - n_actual}")
+    fin()
+    return n
