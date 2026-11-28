@@ -31,3 +31,5 @@ alfa= 0.05
 ensayo_media(mu0, alfa, n, x, s, "derecha", sigma_conocido= False)
 ensayo_varianza(sigma0, alfa, n, s, "izquierda")
 
+beta_varianza(sigma0, 6, alfa, n, "izquierda")
+
