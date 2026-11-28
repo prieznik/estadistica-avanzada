@@ -19,9 +19,9 @@ ensayo_media(mu0, alfa, n, mu0, sigma, cola, sigma_conocido=True)
 beta_media(mu0, 13, alfa, n, sigma, cola)
 
 intervalo_proporcion(7, 35, 0.95, "maximo")
-'''
 
-# 
+
+# 2
 lista= [128, 119, 131, 124, 117, 135, 122, 126, 130, 118, 127, 121, 133, 125, 120]
 n, x, s = resumen_lista(lista, "Limones")
 
@@ -39,3 +39,20 @@ intervalo_varianza(n, s, 0.95, "bilateral")
 
 # d 
 n_para_error_media(n, s, 0.95, reduccion=0.20)
+
+'''
+# modelo parcial 1 
+mu0= 5.6
+sigma= 0.75
+alfa= 0.05
+beta= 0.01
+mu1= 4.8
+
+# a
+n = n_ensayo_media(mu0, mu1, sigma, alfa, beta, "izquierda")
+ensayo_media(mu0, alfa, n, None, sigma, "izquierda", sigma_conocido=True)
+
+# b
+mu1= 5.15
+beta_media(mu0, mu1, alfa, n, sigma, "izquierda")
+
