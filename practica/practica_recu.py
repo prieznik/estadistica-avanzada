@@ -40,8 +40,10 @@ intervalo_varianza(n, s, 0.95, "bilateral")
 # d 
 n_para_error_media(n, s, 0.95, reduccion=0.20)
 
-'''
+
 # modelo parcial 1 
+
+# 1
 mu0= 5.6
 sigma= 0.75
 alfa= 0.05
@@ -55,4 +57,15 @@ ensayo_media(mu0, alfa, n, None, sigma, "izquierda", sigma_conocido=True)
 # b
 mu1= 5.15
 beta_media(mu0, mu1, alfa, n, sigma, "izquierda")
+'''
+# 2
+lista= [70.5, 71.5, 71.0, 74.5, 74.0, 73.5, 70.5, 73.5, 72.5, 71.5, 70.5, 71.0, 71.0, 71.5, 72.5, 72.0, 71.5, 72.0, 72.5, 70.5]
 
+n, x, s = resumen_lista(lista, "Barras")
+
+# a
+mu0= 68
+alfa= 0.01
+ensayo_media(mu0, alfa, n, x, s, "derecha", sigma_conocido=False)
+sigma0= 2
+ensayo_varianza(sigma0, alfa, n, s, "derecha")
