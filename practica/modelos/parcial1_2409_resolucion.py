@@ -24,7 +24,7 @@ from formulas import *
 
 # --- 1 a) ---
 n = n_ensayo_media(4.2, 5.8, 2.53, 0.01, 0.05, "derecha")
-ensayo_media(4.2, 0.01, n, 4.2, 2.53, "derecha", sigma_conocido=True)   # solo x̄c, CR y RD
+ensayo_media(4.2, 0.01, n, None, 2.53, "derecha", sigma_conocido=True)   # x = None: sin muestra todavía
 
 # --- 1 b) ---
 beta_media(4.2, 4.98, 0.01, n, 2.53, "derecha")

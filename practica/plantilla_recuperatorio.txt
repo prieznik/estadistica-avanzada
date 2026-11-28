@@ -1,0 +1,275 @@
+=====================================================================
+           GUÍA PARA EL RECUPERATORIO (primer parcial)
+           Una población: media, desvío y proporción
+=====================================================================
+
+  ÍNDICE
+    1. PASOS PARA CADA EJERCICIO
+    2. ¿QUÉ ME PIDEN?               (mirá el verbo)
+    3. ¿QUÉ PARÁMETRO Y QUÉ DISTRIBUCIÓN?
+    4. REGLAS
+         4.1 Armar H0 y H1 (receta)
+         4.2 α y β: ¿en qué mundo estoy?
+         4.3 Cola, tipo, confianza
+         4.4 Dos condiciones
+    5. FUNCIONES
+         5.1 Datos (n, x̄, S, r)
+         5.2 Media (Z o t)
+         5.3 Desvío / varianza (χ²)
+         5.4 Proporción (Binomial)
+    6. CÓMO ESCRIBIR EN LA HOJA
+    7. ⚠ MIS ERRORES (leer antes de entregar)
+    8. CÓMO SE ESCRIBE EN PYTHON
+
+
+=====================================================================
+  1. PASOS PARA CADA EJERCICIO
+=====================================================================
+
+  1) Abrí examen.py (ya tiene los import).
+  2) Leé la consigna ENTERA y subrayá:
+       - la ACCIÓN (modificar, adoptar, comprar, exportar, faenar, parar)
+       - cada frase con una probabilidad o un % de riesgo
+       - si hay UNA o DOS condiciones (promedio Y desvío)
+  3) Cargá los datos (sección 8).
+  4) Para cada inciso:
+       a. ¿Qué me piden?            → sección 2
+       b. ¿Qué parámetro? ¿Z, t, χ² o Binomial? → sección 3
+       c. H0, H1, cola, α y β       → sección 4
+       d. Función                   → sección 5
+       e. Corré, copiá el print y escribí en la hoja → sección 6
+  5) Si algo te traba, salteá el inciso y seguí.
+  6) Antes de entregar: sección 7.
+
+
+=====================================================================
+  2. ¿QUÉ ME PIDEN?
+=====================================================================
+
+  "¿son concluyentes?", "¿se acepta?", "¿se modifica?",
+  "¿se puede afirmar...?" ........................... ENSAYO (H0, H1, CR, RD, decisión)
+
+  "indicar el tamaño de la muestra, la hipótesis,
+   la CR y la RD" (con dos probabilidades) .......... n CON α Y β + ENSAYO SIN MUESTRA
+
+  "estimar", "N.C. = 95%", "como máximo / mínimo" ... INTERVALO (no lleva H0)
+
+  "probabilidad de (no) ... si en realidad es ..." .. β o 1 − β
+
+  "¿cuántos más para reducir el error un X%?" ...... TAMAÑO PARA EL ERROR
+                                                       (MÁS = n nuevo − n que tenía)
+
+
+=====================================================================
+  3. ¿QUÉ PARÁMETRO Y QUÉ DISTRIBUCIÓN?
+=====================================================================
+
+  PROMEDIO (μ)
+    la consigna da σ "histórico", "se mantiene", "se sabe" ... Z   (sigma_conocido=True)
+    el desvío lo calculás vos con la muestra (S) ............. t, ν = n − 1
+       truco: si usaste resumen_lista o resumen_tabla → es t
+
+  DESVÍO o VARIANZA (σ, σ²) ................................. χ², ν = n − 1
+
+  PORCENTAJE / cuántas unidades cumplen o fallan (p) ........ Binomial
+    éxito = lo que cuenta p ("% de malas" → éxito = pieza mala)
+
+  Justificación para la hoja (se pide en cada problema):
+    Z:  "Se ensaya un promedio con σ conocido → Normal."
+    t:  "Se ensaya un promedio con σ desconocido, estimado con S → t de Student con ν = n − 1."
+    χ²: "Se ensaya una varianza → χ² = (n − 1)·S²/σ² con ν = n − 1."
+    Binomial: "Cada unidad es éxito o no (Bernoulli), con p constante; se cuentan
+               los éxitos en n unidades."
+
+
+=====================================================================
+  4. REGLAS
+=====================================================================
+
+  --- 4.1 ARMAR H0 Y H1 (receta) -------------------------------------
+    1. Buscá la ACCIÓN (modificar, adoptar, comprar, exportar, parar, cambiar).
+    2. La CONDICIÓN para hacerla va en H1 (se actúa solo si se demuestra).
+    3. H0 = lo contrario, con el igual. H1 nunca lleva igual.
+    Ej:  "se adopta si la duración AUMENTA"        → H1: μ > 12     H0: μ ≤ 12
+         "se compra si el desvío es MENOR a 8"     → H1: σ < 8      H0: σ ≥ 8
+         "se para la máquina si el peso BAJA"      → H1: μ < 500    H0: μ ≥ 500
+    Proporciones de control / recepción ("máximo 7%", "¿se acepta el lote?"):
+         H1 = la alarma → H1: p > p0 (cola derecha)
+
+  --- 4.2 α Y β: ¿EN QUÉ MUNDO ESTOY? --------------------------------
+    "Mundo" NO es cómo armo H0. Es: en la situación de la frase,
+    ¿cuál hipótesis es la VERDADERA?
+      → metés el valor de la frase en H0 y en H1 y ves cuál cumple.
+         (H0: σ ≥ 8:  σ = 5 → cumple H1 · σ = 10 → cumple H0)
+      → "valor distinto al original" NO alcanza: σ = 10 es distinto de 8 y es mundo H0.
+
+    Después: la frase, ¿describe ACTUAR (rechazar) o NO actuar (no rechazar)?
+
+                     │ rechazo H0 (actúo)   │ no rechazo (no actúo)
+       ──────────────┼──────────────────────┼───────────────────────
+       mundo H0      │ α      (error)       │ 1 − α  (acierto)
+       mundo H1      │ 1 − β  (acierto)     │ β      (error)
+
+    Ejemplos:
+      "probabilidad 0,95 de modificar cuando se obtiene 5,8"   → H1, actúo   → 1 − β = 0,95 → β = 0,05
+      "certeza del 99% de no modificar si no hay efecto"       → H0, no actúo → 1 − α = 0,99 → α = 0,01
+      "riesgo del 5% de exportar equivocadamente"              → H0, actúo   → α = 0,05
+      "probabilidad de no detectar que el desvío es 6" (H1: σ<10) → H1, no actúo → β
+
+    ⚠ α y β NO se deciden por optimista / pesimista.
+    ⚠ α no se inventa "por estándar": siempre está en alguna frase.
+
+  --- 4.3 COLA, TIPO, CONFIANZA --------------------------------------
+    cola = signo de H1:  >  "derecha"  ·  <  "izquierda"  ·  ≠  "bilateral"
+    β usa SIEMPRE la misma cola que el ensayo de ese parámetro.
+    tipo (intervalos): "estimar" sin más → "bilateral" · "como mínimo" → "minimo" · "como máximo" → "maximo"
+    N.C. = nivel de confianza = 1 − α        riesgo 5% = confianza 95%
+    El error de estimación (e) NO es α.
+
+  --- 4.4 DOS CONDICIONES --------------------------------------------
+    "pesa más de 4,6 kg Y el desvío es menor a 0,55" → DOS ensayos:
+       ensayo_media  (H1: μ > 4,6)   y   ensayo_varianza (H1: σ < 0,55)
+    La acción se hace SOLO si se rechazan LAS DOS H0.
+    El riesgo de la frase (ej. 1%) es el α de cada uno.
+
+
+=====================================================================
+  5. FUNCIONES
+=====================================================================
+
+  --- 5.1 DATOS ------------------------------------------------------
+
+  valores sueltos ....... n, x, s = resumen_lista(lista, "nombre")
+  tabla con intervalos .. n, x, s = resumen_tabla(tabla, "nombre")
+  "% por debajo de X" (tabla):   r = contar_debajo(tabla, X)      X en las unidades de la tabla
+  "% por encima de X" (tabla):   r = contar_encima(tabla, X)
+
+
+  --- 5.2 MEDIA (μ) --------------------------------------------------
+
+  ensayo:
+     ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False)
+        Z → sigma_conocido=True y s = el σ de la consigna
+
+  inciso "tamaño de muestra, hipótesis, CR y RD" (te dan μ0, μ1, σ y dos probabilidades):
+     n = n_ensayo_media(mu0, mu1, sigma, alfa, beta, cola)
+     ensayo_media(mu0, alfa, n, None, sigma, cola, sigma_conocido=True)
+        x = None: todavía no hay muestra → imprime CR y RD sin decisión
+        n siempre se redondea para ARRIBA (la función ya lo hace)
+
+  "probabilidad de (no) ... si en realidad el promedio es μ1":
+     beta_media(mu0, mu1, alfa, n, sigma, cola)
+        μ1 = el valor "en realidad" de ESE inciso (no el del inciso anterior)
+        cola = la del ensayo
+
+  "estimar el promedio":
+     intervalo_media(n, x, s, confianza, tipo, sigma_conocido=False)
+
+  "¿cuántos MÁS para reducir el error un X%?":
+     n_para_error_media(n, s, confianza, reduccion=0.15)      (15% → 0.15)
+
+
+  --- 5.3 DESVÍO / VARIANZA (σ) --------------------------------------
+     Se cargan DESVÍOS (no hace falta elevar al cuadrado ni sacar raíz).
+
+  ensayo:
+     ensayo_varianza(sigma0, alfa, n, s, cola)
+        "desvío menor a σ0" → "izquierda" · "mayor a σ0" → "derecha"
+
+  "probabilidad de no detectar que el desvío es σ1":
+     beta_varianza(sigma0, sigma1, alfa, n, cola)       cola = la del ensayo
+
+  "estimar el desvío":
+     intervalo_varianza(n, s, confianza, tipo)          da σ² y σ
+
+
+  --- 5.4 PROPORCIÓN (p · Binomial) ----------------------------------
+     r = cuántos ÉXITOS (lo que cuenta p) · p0 = el % de la consigna (0 a 1)
+
+  ensayo:
+     ensayo_proporcion(p0, n, r, alfa, cola)
+
+  "estimar el %":
+     intervalo_proporcion(r, n, confianza, tipo)
+        "10 sin defectos de 40", piden % de MALAS → r = 40 − 10 = 30
+
+  "probabilidad de ... si en realidad el % es p*":
+     rc = valor_critico_proporcion(p0, n, alfa, cola)
+     beta_proporcion(rc, n, p_estrella, cola)           cola = la del ensayo
+
+  tamaño de muestra con α y β:
+     n, rc = n_ensayo_proporcion(p0, p_estrella, alfa, beta, cola)
+     print(n, rc)
+
+  "¿cuántas más para un error e?":
+     n_para_error_proporcion(r / n, e, confianza)       MÁS = n nuevo − n
+     reducir el error un X%:  A, B = intervalo_proporcion(r, n, confianza)
+                              e = reducir(error_intervalo(A, B), 0.20)
+
+
+=====================================================================
+  6. CÓMO ESCRIBIR EN LA HOJA
+=====================================================================
+
+  Orden: Hipótesis (+ en palabras) → Justificación (distribución) → Muestra
+         → Valor crítico (fórmula → reemplazo → resultado) → CR → RD → Decisión
+         → Conclusión en palabras del problema.
+
+  CR = la cuenta:   "Si x̄ > 12,8341 → se rechaza H0"
+  RD = la acción, CON LOS DOS CASOS:
+       "Si x̄ > 12,8341 → se adopta la nueva tecnología; si no → se sigue con el proceso actual"
+  Conclusión: con la acción de la consigna ("se exporta", no "se acepta").
+    Si se rechaza: "con un 5% de riesgo se puede afirmar que [H1 en palabras]".
+    Si no:        "no hay pruebas suficientes de que [H1 en palabras]".
+  β / 1 − β: "La probabilidad de [frase de la consigna] si en realidad [valor] es 0,6282."
+  Intervalo: "Con un 95% de confianza, el peso promedio está entre 121,97 g y 128,17 g."
+  Proporción: definí el éxito ("batería que dura menos de 10 h") y el resultado en %.
+
+
+=====================================================================
+  7. ⚠ MIS ERRORES (leer antes de entregar)
+=====================================================================
+
+  [ ] ¿Ubiqué cada valor "en realidad" en el mundo correcto (metiéndolo en H0 y H1)?
+  [ ] ¿β o 1 − β? No detectar / no cambiar = β · detectar / cambiar = 1 − β
+  [ ] ¿Había DOS condiciones? → dos ensayos, la acción solo si se rechazan las dos
+  [ ] ¿Z o t? Si el desvío salió de la muestra → t
+  [ ] ¿En beta_media / beta_varianza puse el μ1 o σ1 de ESTE inciso?
+  [ ] ¿La cola de β es la del ensayo?
+  [ ] ¿Respondí EXACTAMENTE lo que pide el inciso? (qué parámetro, % de malas o de buenas,
+      máximo / mínimo / entre)
+  [ ] ¿"Cuántos MÁS" = n nuevo − n que tenía?
+  [ ] p es una proporción (0 a 1): las horas o kg definen el ÉXITO, no van en p.
+  [ ] RD con los dos casos y con la acción del problema.
+  [ ] Justifiqué la distribución en cada ensayo.
+  [ ] Conclusión en palabras en TODOS los incisos (suma aunque una cuenta falle).
+
+
+=====================================================================
+  8. CÓMO SE ESCRIBE EN PYTHON
+=====================================================================
+
+  Arriba de todo (archivo en practica/):
+     import _ruta
+     from formulas import *
+
+  Decimales con PUNTO ........... 0.05      (no 0,05)
+  Porcentajes entre 0 y 1 ....... 7% → 0.07
+  Palabras fijas, SIEMPRE entre comillas:  "derecha"  "izquierda"  "bilateral"  "minimo"  "maximo"
+  Sin muestra todavía ........... None   (sin comillas)
+  # al principio de la línea .... comentario: Python no lo lee
+
+  Lista de valores sueltos:
+     lista = [128, 119, 131, 124]
+     n, x, s = resumen_lista(lista, "Limones")
+
+  Tabla con intervalos (desde, hasta, frecuencia):
+     tabla = [(100, 150, 17), (150, 200, 51)]
+
+  Guardar datos en variables (así no se mezclan):
+     mu0 = 12
+     mu1 = 13.5
+     sigma = 3
+     alfa = 0.05
+     beta = 0.10
+     n = n_ensayo_media(mu0, mu1, sigma, alfa, beta, "derecha")

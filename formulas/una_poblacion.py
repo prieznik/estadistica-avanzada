@@ -59,6 +59,8 @@ def _tipo_ok(tipo):
 # PARA QUÉ: el ensayo completo para la hoja.
 #   sigma_conocido=True  → s es el σ de la consigna, usa Z
 #   sigma_conocido=False → s es el S de la muestra, usa t (ν = n - 1)
+#   x = None → todavía no hay muestra (inciso "tamaño, hipótesis, CR y RD"):
+#              imprime todo menos la decisión.
 def ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False):
     _cola_ok(cola)
     se = s / math.sqrt(n)
@@ -67,11 +69,12 @@ def ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False):
     if sigma_conocido:
         k = norm.ppf(p)
         kt = f"Z({_g(round(p, 4))})"
-        dist = "Normal (Z): σ conocido."
+        dist = "Normal (Z): σ conocido (lo da la consigna: histórico / se mantiene)."
     else:
         k = t.ppf(p, n - 1)
         kt = f"t({_g(round(p, 4))} ; {n - 1})"
-        dist = f"t de Student con ν = n - 1 = {n - 1}: σ desconocido, se estima con S."
+        dist = (f"t de Student con ν = n - 1 = {n - 1}: σ desconocido, se estima con S "
+                "(calculado con la muestra).")
     s0, s1 = {"derecha": ("≤", ">"), "izquierda": ("≥", "<"), "bilateral": ("=", "≠")}[cola]
     titulo("Ensayo de hipótesis de la media (una población)")
     seccion("Hipótesis")
@@ -81,7 +84,10 @@ def ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False):
     seccion("Justificación")
     linea(f"Se ensaya un promedio → distribución de x̄ con {dist}")
     seccion("Muestra")
-    linea(f"n = {n}   ·   x̄ = {_n(x)}   ·   {sym} = {_n(s)}")
+    if x is None:
+        linea(f"n = {n}   ·   {sym} = {_n(s)}   (todavía no hay muestra: no hay x̄)")
+    else:
+        linea(f"n = {n}   ·   x̄ = {_n(x)}   ·   {sym} = {_n(s)}")
     seccion("Valor crítico")
     if cola == "bilateral":
         a, b = mu0 - k * se, mu0 + k * se
@@ -89,7 +95,7 @@ def ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False):
         linea(f"    = {_g(mu0)} ∓ {_n(k)} · {_n(s)}/√{n}")
         linea(f"    → x̄c1 = {_n(a)}   ·   x̄c2 = {_n(b)}")
         cr = f"Si x̄ < {_n(a)}  o  x̄ > {_n(b)}  →  se rechaza H0"
-        rech = x < a or x > b
+        rech = None if x is None else (x < a or x > b)
     else:
         op = "+" if cola == "derecha" else "-"
         xc = mu0 + k * se if cola == "derecha" else mu0 - k * se
@@ -97,12 +103,16 @@ def ensayo_media(mu0, alfa, n, x, s, cola, sigma_conocido=False):
         linea(f"    = {_g(mu0)} {op} {_n(k)} · {_n(s)}/√{n}")
         linea(f"    = {_n(xc)}")
         cr = f"Si x̄ {'>' if cola == 'derecha' else '<'} {_n(xc)}  →  se rechaza H0"
-        rech = x > xc if cola == "derecha" else x < xc
+        rech = None if x is None else (x > xc if cola == "derecha" else x < xc)
     seccion("CR (condición de rechazo)")
     linea(cr)
-    seccion("RD (regla de decisión)")
-    linea(f"Si se rechaza H0 → se puede afirmar H1 (μ {s1} {_g(mu0)})")
-    linea("[completá con la acción del problema: ej. se modifica el sistema]")
+    seccion("RD (regla de decisión) · completala con la acción del problema")
+    linea(f"Si {cr.split('  →')[0][3:]} → [se hace la acción: se modifica / se adopta / se compra]")
+    linea("Si no → [no se hace la acción: se sigue como está]")
+    if x is None:
+        linea("(no hay decisión: en este inciso todavía no hay muestra)")
+        fin()
+        return None
     seccion("Decisión")
     linea(f"x̄ = {_n(x)}  {'entra en' if rech else 'no entra en'} la CR")
     flecha(f"SE RECHAZA H0: se puede afirmar que μ {s1} {_g(mu0)}" if rech
@@ -164,16 +174,18 @@ def beta_media(mu0, mu1, alfa, n, sigma, cola):
     seccion("Qué es")
     linea("Mundo H1: en realidad μ = μ1 (sí cambió).")
     linea("β = probabilidad de NO rechazar H0 en ese mundo.")
-    seccion("Cálculo")
+    seccion("Paso 1 · La línea (la misma del ensayo)")
     linea(f"x̄c = {_g(mu0)} {'+' if cola == 'derecha' else '-'} Z({_g(1 - alfa)}) · σ/√n = {_n(xc)}")
+    seccion(f"Paso 2 · β = caer del lado de NO rechazar, si en realidad μ = {_g(mu1)}")
     if cola == "derecha":
-        linea(f"β = P(x̄ ≤ x̄c / μ1) = Φ( (x̄c - μ1) / (σ/√n) )")
+        linea(f"β = P(x̄ ≤ {_n(xc)}  /  μ = {_g(mu1)})")
     else:
-        linea(f"β = P(x̄ ≥ x̄c / μ1) = 1 - Φ( (x̄c - μ1) / (σ/√n) )")
-    linea(f"  = {'1 - ' if cola == 'izquierda' else ''}Φ( ({_n(xc)} - {_g(mu1)}) / ({_g(sigma)}/√{n}) )"
-          f" = {'1 - ' if cola == 'izquierda' else ''}Φ({_n(z)})")
-    linea(f"  = {_n(beta)}")
+        linea(f"β = P(x̄ ≥ {_n(xc)}  /  μ = {_g(mu1)})")
+    seccion("Paso 3 · Pasar a Z con el μ real y buscar en la tabla")
+    linea(f"Z = (x̄c - μ1) / (σ/√n) = ({_n(xc)} - {_g(mu1)}) / ({_g(sigma)}/√{n}) = {_n(z)}")
+    linea(f"β = {'1 - ' if cola == 'izquierda' else ''}Φ({_n(z)}) = {_n(beta)}")
     linea(f"1 - β = {_n(1 - beta)}")
+    linea(f"(μ1 = el valor \"en realidad\" de ESTE inciso: {_g(mu1)})")
     seccion("Cuál responde la consigna")
     linea("NO rechazar (no modificar, no detectar, aceptar) → β")
     flecha(f"β = {_n(beta)}")
@@ -281,9 +293,10 @@ def ensayo_varianza(sigma0, alfa, n, s, cola):
     linea(f"    = {_n(s2c)}      (Sc = √S²c = {_n(math.sqrt(s2c))})")
     seccion("CR (condición de rechazo)")
     linea(f"Si S² {'>' if cola == 'derecha' else '<'} {_n(s2c)}  →  se rechaza H0")
-    seccion("RD (regla de decisión)")
-    linea(f"Si se rechaza H0 → se puede afirmar H1 (σ {s1} {_g(sigma0)})")
-    linea("[completá con la acción del problema]")
+    seccion("RD (regla de decisión) · completala con la acción del problema")
+    linea(f"Si S² {'>' if cola == 'derecha' else '<'} {_n(s2c)} → [se hace la acción]   ·   Si no → [no se hace]")
+    linea("⚠ Si la consigna pide DOS condiciones (promedio Y desvío), la acción")
+    linea("  se hace solo si se rechazan las dos H0.")
     seccion("Decisión")
     linea(f"S² = {_n(s ** 2)}  {'entra en' if rech else 'no entra en'} la CR")
     flecha(f"SE RECHAZA H0: se puede afirmar que σ {s1} {_g(sigma0)}" if rech
@@ -345,14 +358,20 @@ def beta_varianza(sigma0, sigma1, alfa, n, cola):
     titulo(f"β y potencia (1 - β) si en realidad σ1 = {_g(sigma1)}")
     seccion("Qué es")
     linea("Mundo H1: en realidad σ = σ1. β = probabilidad de NO rechazar H0 ahí.")
-    seccion("Cálculo")
+    seccion("Paso 1 · La línea (la misma del ensayo)")
     linea(f"S²c = {qt} · σ0² / (n - 1) = {_n(s2c)}")
+    seccion(f"Paso 2 · β = caer del lado de NO rechazar, si en realidad σ = {_g(sigma1)}")
     if cola == "derecha":
-        linea("β = P(S² ≤ S²c / σ1) = P( χ² ≤ (n - 1)·S²c / σ1² )")
+        linea(f"β = P(S² ≤ {_n(s2c)}  /  σ = {_g(sigma1)})")
     else:
-        linea("β = P(S² ≥ S²c / σ1) = P( χ² ≥ (n - 1)·S²c / σ1² )")
-    linea(f"  (n - 1)·S²c / σ1² = {nu} · {_n(s2c)} / {_n(sigma1 ** 2)} = {_n(arg)}")
-    linea(f"β = {_n(beta)}   ·   1 - β = {_n(1 - beta)}")
+        linea(f"β = P(S² ≥ {_n(s2c)}  /  σ = {_g(sigma1)})")
+    seccion("Paso 3 · Pasar a χ² con el σ real y buscar en la tabla")
+    linea(f"χ² = (n - 1)·S²c / σ1² = {nu} · {_n(s2c)} / {_n(sigma1 ** 2)} = {_n(arg)}")
+    if cola == "derecha":
+        linea(f"β = P(χ²({nu}) ≤ {_n(arg)}) = {_n(beta)}")
+    else:
+        linea(f"β = P(χ²({nu}) ≥ {_n(arg)}) = {_n(beta)}")
+    linea(f"1 - β = {_n(1 - beta)}")
     seccion("Cuál responde la consigna")
     linea("NO rechazar (no detectar, aceptar) → β")
     flecha(f"β = {_n(beta)}")
