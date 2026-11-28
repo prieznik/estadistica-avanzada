@@ -246,6 +246,12 @@
   [ ] p es una proporción (0 a 1): las horas o kg definen el ÉXITO, no van en p.
   [ ] RD con los dos casos y con la acción del problema.
   [ ] Justifiqué la distribución en cada ensayo.
+  [ ] Al comparar decimales, igualá la cantidad: 5,15 vs 5,60 → 5,15 es MENOR.
+  [ ] El signo de la CR es el mismo que el de H1 (H1: σ < 2 → "Si S < Sc").
+      Cola izquierda en χ² → χ²(α ; ν) (el chico), NO χ²(1 − α ; ν).
+  [ ] En la decisión, chequeá que el signo que escribís sea verdad con los números.
+  [ ] Para ubicar el valor "en realidad" en un mundo se compara con μ0 / σ0 (las
+      hipótesis), NO con x̄c ni con Sc.
   [ ] Conclusión en palabras en TODOS los incisos (suma aunque una cuenta falle).
 
 
