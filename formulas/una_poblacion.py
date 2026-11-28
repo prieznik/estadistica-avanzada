@@ -246,10 +246,36 @@ def n_para_error_media(n, s, confianza, reduccion=None, sigma_conocido=False, e_
         linea(f"e' = e · (1 - {_g(reduccion)}) = {_n(e_actual)} · {_g(1 - reduccion)} = {_n(e_objetivo)}")
     else:
         linea(f"e' = {_n(e_objetivo)}")
-    seccion("Nuevo n" + ("" if sigma_conocido else " (probando valores: la t cambia con n)"))
-    if not sigma_conocido and m > 2:
-        linea(f"n = {m - 1}: {_n(k(m - 1))} · {_n(s)}/√{m - 1} = {_n(k(m - 1) * s / math.sqrt(m - 1))} > {_n(e_objetivo)}")
-    linea(f"n = {m}: {_n(k(m))} · {_n(s)}/√{m} = {_n(k(m) * s / math.sqrt(m))} ≤ {_n(e_objetivo)}")
+    z = norm.ppf(p)
+    if sigma_conocido:
+        seccion("Nuevo n   ( n = (Z · σ / e')²  → para arriba )")
+        bruto = (z * s / e_objetivo) ** 2
+        linea(f"n = ({_n(z)} · {_n(s)} / {_n(e_objetivo)})² = {_n(bruto, 2)}  →  {m}")
+    else:
+        seccion("Nuevo n   ( n = (t · S / e')²  → método iterativo, como en el apunte )")
+        linea("La t depende de n: se arranca con Z y se recalcula con la t del n obtenido.")
+        bruto = (z * s / e_objetivo) ** 2
+        actual = math.ceil(bruto - 1e-9)
+        linea(f"Iteración 1 (con Z):  n = ({_n(z)} · {_n(s)} / {_n(e_objetivo)})² = {_n(bruto, 2)}  →  {actual}")
+        vistos = [actual]
+        for i in range(2, 7):
+            tt = t.ppf(p, actual - 1)
+            bruto = (tt * s / e_objetivo) ** 2
+            nuevo = max(2, math.ceil(bruto - 1e-9))
+            linea(f"Iteración {i} (t({_g(round(p, 4))} ; {actual - 1}) = {_n(tt)}):  "
+                  f"n = ({_n(tt)} · {_n(s)} / {_n(e_objetivo)})² = {_n(bruto, 2)}  →  {nuevo}")
+            if nuevo == actual:
+                linea("Se repite el n → se terminó.")
+                break
+            if nuevo in vistos:
+                linea(f"Oscila entre {min(nuevo, actual)} y {max(nuevo, actual)} → se toma el mayor.")
+                break
+            vistos.append(nuevo)
+            actual = nuevo
+        seccion("Verificación")
+        if m > 2:
+            linea(f"n = {m - 1}: e = {_n(k(m - 1))} · {_n(s)}/√{m - 1} = {_n(k(m - 1) * s / math.sqrt(m - 1))} > {_n(e_objetivo)}  (no alcanza)")
+        linea(f"n = {m}: e = {_n(k(m))} · {_n(s)}/√{m} = {_n(k(m) * s / math.sqrt(m))} ≤ {_n(e_objetivo)}  ✓")
     flecha(f"n nuevo = {m}   →   datos MÁS = {m} - {n} = {m - n}")
     fin()
     return m
