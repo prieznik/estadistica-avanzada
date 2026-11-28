@@ -33,3 +33,9 @@ ensayo_varianza(sigma0, alfa, n, s, "izquierda")
 
 beta_varianza(sigma0, 6, alfa, n, "izquierda")
 
+# c
+intervalo_media(n, x, s, 0.95, "bilateral", sigma_conocido=False)
+intervalo_varianza(n, s, 0.95, "bilateral")
+
+# d 
+n_para_error_media(n, s, 0.95, reduccion=0.20)
