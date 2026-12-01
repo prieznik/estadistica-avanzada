@@ -69,3 +69,13 @@ alfa= 0.01
 ensayo_media(mu0, alfa, n, x, s, "derecha", sigma_conocido=False)
 sigma0= 2
 ensayo_varianza(sigma0, alfa, n, s, "derecha")
+
+# b, la cola sale del ensayo de varianza
+beta_varianza(sigma0, 1.2, alfa, n, "izquierda")
+
+# c 
+n_ensayo_varianza(2, 1.2, 0.01, 0.01, "izquierda", n_actual=n)
+
+# d
+intervalo_media(n, x, s, 0.95, "bilateral", sigma_conocido=False)
+intervalo_varianza(n, s, 0.95, "bilateral")
