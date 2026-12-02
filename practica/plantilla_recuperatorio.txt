@@ -186,6 +186,12 @@
   "estimar el desvío":
      intervalo_varianza(n, s, confianza, tipo)          da σ² y σ
 
+  "¿cuántos más para reducir un X% la RELACIÓN de la estimación del desvío?":
+     n_relacion_desvio(n, confianza, reduccion=0.25)    (25% → 0.25)
+  "que el límite superior sea el doble / un 50% mayor que el inferior":
+     n_relacion_desvio(n, confianza, relacion=2)        (50% mayor → relacion=1.5)
+        confianza = la del intervalo del desvío · García (cuadernillo cap. 1 pág. 14-15)
+
 
   --- 5.4 PROPORCIÓN (p · Binomial) ----------------------------------
      r = cuántos ÉXITOS (lo que cuenta p) · p0 = el % de la consigna (0 a 1)

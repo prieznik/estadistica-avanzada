@@ -41,7 +41,7 @@ from formulas.regresion import (
 )
 from formulas.una_poblacion import (
     ensayo_media, intervalo_media, beta_media, n_ensayo_media, n_para_error_media,
-    ensayo_varianza, intervalo_varianza, beta_varianza, n_ensayo_varianza,
+    ensayo_varianza, intervalo_varianza, beta_varianza, n_ensayo_varianza, n_relacion_desvio,
 )
 from formulas.chi_cuadrado import bondad_ajuste, bondad_proporciones, bondad_exponencial, contingencia, valor_chi2, estimar_parametros
 

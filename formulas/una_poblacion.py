@@ -467,3 +467,43 @@ def n_ensayo_varianza(sigma0, sigma1, alfa, beta, cola, n_actual=None):
         flecha(f"n = ν + 1 = {n}   →   datos MÁS = {n} - {n_actual} = {n - n_actual}")
     fin()
     return n
+
+
+# CUÁNDO: "¿cuántos datos (más) para reducir en un X% la RELACIÓN de la
+#         estimación del desvío?" o "para que el límite superior sea el doble
+#         (o un 50% mayor) que el inferior".
+#   Relación entre límites del desvío: R' = B'/A'. García usa R = R'².
+#   (cuadernillo cap. 1 pág. 14-15 · guía Tema II problemas 4 a 7)
+#   reduccion = 0.30 para "reducir un 30%"  ·  relacion = 2 para "el doble",
+#   1.5 para "un 50% mayor"  (usá una de las dos)
+def n_relacion_desvio(n, confianza, reduccion=None, relacion=None):
+    alfa = 1 - confianza
+    nu0 = n - 1
+    qa, qb = chi2.ppf(1 - alfa / 2, nu0), chi2.ppf(alfa / 2, nu0)
+    r_act = math.sqrt(qa / qb)
+    titulo("Tamaño de muestra por relación entre límites del desvío (García)")
+    seccion("Relación actual (n = " + str(n) + ")")
+    linea(f"R' = B'/A' = √( χ²({_g(round(1 - alfa / 2, 4))} ; {nu0}) / χ²({_g(round(alfa / 2, 4))} ; {nu0}) )")
+    linea(f"   = √( {_n(qa)} / {_n(qb)} ) = {_n(r_act)}")
+    seccion("Relación buscada")
+    if relacion is None:
+        r_new = r_act * (1 - reduccion)
+        linea(f"R'' = R' · (1 - {_g(reduccion)}) = {_n(r_act)} · {_g(round(1 - reduccion, 4))} = {_n(r_new)}")
+    else:
+        r_new = relacion
+        linea(f"R'' = {_g(relacion)}")
+    R = r_new ** 2
+    linea(f"R = R''² = {_n(R)}   (García usa la relación de la VARIANZA)")
+    z = norm.ppf(1 - alfa / 2)
+    c = R ** (1 / 3)
+    a = z * (c + 1) / (2 * (c - 1))
+    nu = 2 / 9 * (a + math.sqrt(a * a + 1)) ** 2
+    seccion("Ecuación de García")
+    linea("a = Z(1-α/2) · (∛R + 1) / ( 2·(∛R - 1) )")
+    linea(f"  = {_n(z)} · ({_n(c)} + 1) / ( 2·({_n(c)} - 1) ) = {_n(a)}")
+    linea("ν = (2/9) · ( a + √(a² + 1) )²")
+    linea(f"  = (2/9) · ( {_n(a)} + √({_n(a)}² + 1) )² = {_n(nu, 2)}")
+    m = math.ceil(nu - 1e-9) + 1
+    flecha(f"n = ν + 1 = {m}   →   datos MÁS = {m} - {n} = {m - n}")
+    fin()
+    return m
