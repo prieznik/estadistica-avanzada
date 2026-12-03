@@ -149,11 +149,11 @@ def intervalo_media(n, x, s, confianza, tipo="bilateral", sigma_conocido=False):
         linea(f"  El promedio poblacional está entre {_n(res[0])} y {_n(res[1])},")
     elif tipo == "minimo":
         res = x - e
-        flecha(f"P(μ ≥ {_n(res)}) = {_g(confianza)}")
+        flecha(f"P({_n(res)} ≤ μ < +∞) = {_g(confianza)}")
         linea(f"  El promedio poblacional es como mínimo {_n(res)},")
     else:
         res = x + e
-        flecha(f"P(μ ≤ {_n(res)}) = {_g(confianza)}")
+        flecha(f"P(-∞ < μ ≤ {_n(res)}) = {_g(confianza)}")
         linea(f"  El promedio poblacional es como máximo {_n(res)},")
     linea(f"  con un {_g(round(confianza * 100, 2))}% de confianza.")
     fin()
@@ -358,10 +358,10 @@ def intervalo_varianza(n, s, confianza, tipo="bilateral"):
         flecha(f"P({_n(math.sqrt(A))} ≤ σ ≤ {_n(math.sqrt(B))}) = {c}   (raíz de los límites)")
         res = (math.sqrt(A), math.sqrt(B))
     elif tipo == "minimo":
-        flecha(f"P(σ² ≥ {_n(A)}) = {c}   →   P(σ ≥ {_n(math.sqrt(A))}) = {c}")
+        flecha(f"P({_n(A)} ≤ σ² < +∞) = {c}   →   P({_n(math.sqrt(A))} ≤ σ < +∞) = {c}")
         res = math.sqrt(A)
     else:
-        flecha(f"P(σ² ≤ {_n(B)}) = {c}   →   P(σ ≤ {_n(math.sqrt(B))}) = {c}")
+        flecha(f"P(0 ≤ σ² ≤ {_n(B)}) = {c}   →   P(0 ≤ σ ≤ {_n(math.sqrt(B))}) = {c}")
         res = math.sqrt(B)
     fin()
     return res

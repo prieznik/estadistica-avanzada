@@ -264,7 +264,7 @@ def intervalo_proporcion(r, n, confianza, tipo="bilateral", mostrar=True):
             seccion("Límite superior  (B = el p que hace Fb(r/n ; B) = α; se busca probando valores)")
             linea(f"Fb(r/n ; B) = α  →  Fb({r}/{n} ; B) = {_n(cola)}  →  B = {_n(B)}")
             seccion("Resultado (proporción MÁXIMA)")
-            flecha(f"P(p ≤ {_n(B)}) = {_n(confianza, 2)}   →   como máximo {_n(B * 100, 2)}%")
+            flecha(f"P(0 ≤ p ≤ {_n(B)}) = {_n(confianza, 2)}   →   como máximo {_n(B * 100, 2)}%")
             fin()
         return B
     A = limite_A(cola)
@@ -272,7 +272,7 @@ def intervalo_proporcion(r, n, confianza, tipo="bilateral", mostrar=True):
         seccion("Límite inferior  (A = el p que hace Gb(r/n ; A) = α; se busca probando valores)")
         linea(f"Gb(r/n ; A) = α  →  Gb({r}/{n} ; A) = {_n(cola)}  →  A = {_n(A)}")
         seccion("Resultado (proporción MÍNIMA)")
-        flecha(f"P(p ≥ {_n(A)}) = {_n(confianza, 2)}   →   como mínimo {_n(A * 100, 2)}%")
+        flecha(f"P({_n(A)} ≤ p ≤ 1) = {_n(confianza, 2)}   →   como mínimo {_n(A * 100, 2)}%")
         fin()
     return A
 
